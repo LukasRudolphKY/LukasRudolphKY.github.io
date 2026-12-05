@@ -1,702 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Lukas Rudolph's technical portfolio: practical CAD design and 3D printing case studies, industrial automation experience, and a free manufacturing OEE calculator.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://lukasrudolphky.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lukas Rudolph | Mechanical Design &amp; Industrial Technology">
 <meta property="og:description" content="Practical CAD projects, industrial problem-solving, and a free OEE calculator for manufacturing.">
 <meta property="og:url" content="https://lukasrudolphky.github.io/">
 <meta name="author" content="Lukas Rudolph">
-
+<meta property="og:image" content="https://lukasrudolphky.github.io/laser-ventilation-design-process.png.png">
+<meta name="description" content="Lukas Rudolph’s portfolio of practical CAD design, functional prototypes, and manufacturing tools.">
 <title>Lukas Rudolph | Mechanical Design &amp; Industrial Technology</title>
-
 <style>
-:root {
-    --bg: #07101e;
-    --panel: #101e32;
-    --blue: #43baff;
-    --text: #f3f7ff;
-    --muted: #a7b8cd;
-    --border: #284463;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.7;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding: 20px 7%;
-    background: #060d18;
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    color: var(--blue);
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-nav a {
-    color: var(--muted);
-    margin-left: 20px;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: var(--blue);
-}
-
-.hero {
-    position: relative;
-    min-height: 590px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 25px;
-    padding: 65px 7%;
-    overflow: hidden;
-    background:
-        radial-gradient(
-            ellipse at 75% 50%,
-            #16436a 0%,
-            transparent 55%
-        ),
-        linear-gradient(135deg, #07101e, #10253d);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.15;
-    background-image:
-        linear-gradient(#42baff 1px, transparent 1px),
-        linear-gradient(90deg, #42baff 1px, transparent 1px);
-    background-size: 50px 50px;
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        black
-    );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
-
-.eyebrow {
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-h1 {
-    font-size: clamp(42px, 5vw, 72px);
-    line-height: 1.1;
-    margin: 20px 0;
-}
-
-.hero h2 {
-    color: var(--blue);
-    font-size: 23px;
-    font-weight: normal;
-}
-
-.hero p {
-    color: var(--muted);
-    max-width: 580px;
-    font-size: 17px;
-}
-
-.button {
-    display: inline-block;
-    background: var(--blue);
-    color: #06101d;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 13px 25px;
-    border-radius: 5px;
-    margin-top: 20px;
-    transition: 0.2s;
-}
-
-.button:hover {
-    background: #91d9ff;
-    transform: translateY(-2px);
-}
-
-.model-area {
-    position: relative;
-    height: 440px;
-    min-width: 0;
-}
-
-#model3d {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.model-label {
-    position: absolute;
-    bottom: 15px;
-    right: 10px;
-    color: var(--blue);
-    font-family: monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    pointer-events: none;
-}
-
-section {
-    padding: 75px 7%;
-    max-width: 1450px;
-    margin: auto;
-}
-
-section h2 {
-    color: var(--blue);
-    font-size: 30px;
-}
-
-section p {
-    color: var(--muted);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-    margin-top: 35px;
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 28px;
-    border-radius: 8px;
-    transition: 0.25s;
-}
-
-.card:hover {
-    border-color: var(--blue);
-    transform: translateY(-4px);
-}
-
-.card h3 {
-    color: white;
-}
-
-.card p {
-    font-size: 15px;
-}
-
-.profile-layout {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 35px;
-    align-items: center;
-    margin-top: 25px;
-}
-
-.profile-photo {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    border: 2px solid var(--blue);
-    background: linear-gradient(
-        135deg,
-        #183b60,
-        #091320
-    );
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--blue);
-    font-size: 42px;
-    font-weight: bold;
-    overflow: hidden;
-    box-shadow: 0 0 25px #43baff22;
-}
-
-.profile-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-footer {
-    text-align: center;
-    padding: 35px;
-    background: #060d18;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-    font-size: 14px;
-}
-
-@media (max-width: 800px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 60px;
-    }
-
-    .model-area {
-        height: 330px;
-    }
-
-    .profile-layout {
-        grid-template-columns: 1fr;
-    }
-
-    nav a {
-        margin: 0 12px 0 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .button,
-    .card {
-        transition: none;
-    }
-}
-.hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 28px;
-    padding: 55px 0 0;
-    overflow: hidden;
-}
-.hero-content {
-    width: 100%;
-    padding: 0 7%;
-}
-.model-area {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2.34 / 1;
-    min-height: 0;
-    max-height: none;
-    overflow: hidden;
-}
-.gearbox-animation {
-    width: 100%;
-    height: 100%;
-    display: block;
-    overflow: hidden;
-    border: 0;
-    border-radius: 0;
-}
-@media (max-width:800px) {
-    .hero { padding-top: 38px; }
-    .model-area { height: auto; aspect-ratio: 2.34 / 1; }
-}
-.hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 24px;
-    padding: 55px 4% 55px 7%;
-    min-height: 590px;
-}
-.hero-content { width: 100%; padding: 0; }
-.model-area {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2.34 / 1;
-    min-height: 0;
-    overflow: hidden;
-}
-.gearbox-animation {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-    overflow: hidden;
-}
-@media (max-width:800px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 45px 5% 30px;
-    }
-    .model-area { width: 100%; aspect-ratio: 2.34 / 1; height: auto; }
-}
-
-/* Homepage value proposition: highlight breadth without overpowering the gearbox. */
-.hero .hero-value-statement {
-    max-width: 650px;
-    font-size: clamp(23px, 2.45vw, 34px);
-    line-height: 1.28;
-    font-weight: 700;
-    margin: 18px 0 18px;
-    text-wrap: balance;
-}
-.hero .hero-value-detail {
-    max-width: 620px;
-    font-size: 16px;
-    line-height: 1.65;
-    margin: 0 0 19px;
-}
-.hero-experience {
-    max-width: 630px;
-    margin: 15px 0 9px;
-}
-.hero-experience-label {
-    display: block;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
-.hero-experience-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.hero-experience-list li {
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: rgba(16, 30, 50, .8);
-    color: #d6e9f9;
-    padding: 5px 11px;
-    font-size: 12px;
-    line-height: 1.4;
-}
-@media (max-width: 800px) {
-    .hero .hero-value-statement { font-size: clamp(23px, 5vw, 31px); }
-    .hero .hero-value-detail { font-size: 15px; }
-}
+:root{color-scheme:light;--paper:#f4f0e6;--ink:#242823;--dim:#535951;--rust:#9a3c1e;--rule:#bfb7a7;--panel:#e8e2d5}
+*{box-sizing:border-box}
+body{margin:0;border-top:6px solid var(--rust);background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.025em}
+h1{font-size:clamp(2.9rem,5.8vw,5.2rem);max-width:13ch}
+h2{font-size:clamp(2rem,4vw,3.2rem)}
+h3{font-size:clamp(1.55rem,2.6vw,2rem)}
+a{color:var(--rust);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid var(--rust);outline-offset:5px}
+.wrap{width:min(100% - 2.5rem,79.5rem);margin:auto}
+.skip{position:absolute;top:1rem;left:1rem;transform:translateY(-200%);background:var(--paper);padding:.75rem;z-index:2}
+.skip:focus{transform:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.brand{color:var(--ink);text-decoration:none;font-weight:830;font-size:1.42rem;letter-spacing:.02em}
+.kicker,.figure-label{font:700 .77rem/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--rust)}
+.brand small{display:block;color:var(--dim);letter-spacing:.04em;font:400 .78rem ui-monospace,monospace}
+nav{display:flex;gap:.2rem clamp(.5rem,2vw,1.3rem);flex-wrap:wrap}
+nav a{color:var(--ink);font-weight:650;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:.25rem .4rem}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;align-items:center;grid-template-columns:1fr 1.04fr;gap:clamp(1.7rem,5vw,5rem);padding:clamp(2rem,5vw,5rem) 0}
+.hero h1{margin:.9rem 0 1.1rem}.lead{color:var(--dim);font-size:clamp(1.03rem,1.65vw,1.3rem);max-width:40ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.15rem;margin-top:1.45rem}
+.button{display:inline-flex;align-items:center;min-height:46px;padding:.62rem 1rem;background:var(--ink);color:var(--paper);font-weight:750;text-decoration:none}
+.button:hover{background:var(--rust)}
+.text-link{display:inline-flex;align-items:center;min-height:44px;font-weight:730}
+.fig-panel{background:var(--panel);border:1px solid var(--rule);padding:.65rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.fig-panel svg{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.frame-label{display:block;margin-top:.5rem;font:600 .68rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.035em}
+figcaption{padding-top:.65rem;color:var(--dim);font-size:.9rem}
+figcaption .figure-label{display:block;margin-bottom:.15rem}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,5vw,5rem);border-top:1px solid var(--rule)}
+section{padding:clamp(1.8rem,4vw,3.2rem) 0;scroll-margin-top:1rem}
+section h2{margin:.4rem 0 .85rem}section h3{margin:.65rem 0 .55rem}
+section p:not(.kicker){max-width:58ch;color:var(--dim)}
+.row{padding-top:1.25rem;margin-top:1.25rem;border-top:1px solid var(--rule)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem .7rem;font-size:.92rem;margin:.75rem 0}
+dt{font-weight:750}dd{margin:0;color:var(--dim)}
+.contact{background:#e8e2d5;border:1px solid var(--rule);padding:clamp(1.2rem,4vw,2.5rem)}
+footer{margin-top:2.5rem;border-top:1px solid var(--rule);padding:1.2rem 0;color:var(--dim);font-size:.84rem}
+footer a{margin-right:.75rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:650;color:var(--rust)}
+@media(max-width:760px){.hero,.sections{grid-template-columns:1fr}header{gap:.6rem}.sections{gap:0}.sections section+section{border-top:1px solid var(--rule)}}
+@media(max-width:360px){.wrap{width:calc(100% - 1.5rem)}h1{font-size:2.65rem}nav{gap:.1rem}nav a{font-size:.88rem}}
 </style>
 <link rel="stylesheet" href="assets/site-assistant.css">
 </head>
-
-<body>
-
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
 <header>
-    <div class="logo">LUKAS RUDOLPH</div>
-
-    <nav>
-        <a href="#about">About</a>
-        <a href="#expertise">Expertise</a>
-        <a href="cad-3d-printing.html">CAD &amp; Prototyping</a>
-        <a href="#projects">Projects</a>
-        <a href="free-oee-tracker.html">Free OEE Tracker</a>
-        <a href="#contact">Connect</a>
-    </nav>
+<a class="brand" href="#top">LUKAS RUDOLPH<small>Independent technical portfolio</small></a>
+<nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
-
-<main>
-
+<main id="main">
 <div class="hero">
-
-    <div class="hero-content">
-        <div class="eyebrow">
-            Mechanical Design • Industrial Technology • Prototyping
-        </div>
-
-        <h1>Lukas<br>Rudolph</h1>
-
-        <h2 class="hero-value-statement">
-            Bridging the Shop Floor and the Design Desk
-            to Solve Real-World Industrial Problems.
-        </h2>
-
-        <p class="hero-value-detail">
-            I'm an industrial technology professional with more than 20 years
-            of hands-on experience in maintenance, automation, and technical
-            problem-solving. Here I share CAD and 3D printing case studies
-            and practical tools for people working with equipment and manufacturing.
-        </p>
-
-        <div class="hero-experience" aria-label="Professional experience areas">
-            <span class="hero-experience-label">EXPERIENCE ACROSS</span>
-            <ul class="hero-experience-list">
-                <li>Industrial Maintenance</li>
-                <li>Automation</li>
-                <li>Nuclear-Site Technical Operations</li>
-                <li>Mechanical Design</li>
-                <li>3D Printing</li>
-                <li>Process Improvement</li>
-                <li>Laser Engraving</li>
-                <li>Maintenance Planning</li>
-            </ul>
-        </div>
-
-        <a class="button" href="#projects">
-            EXPLORE DESIGN PROJECTS →
-        </a>
-        <a class="button" href="free-oee-tracker.html" style="margin-left:10px;background:#b0e8ff">
-            TRY THE FREE OEE TOOL →
-        </a>
-    </div>
-
-    <div class="model-area">
-        <iframe class="gearbox-animation" src="assets/realistic-gearbox-animation.html?v=2" scrolling="no" title="Photorealistic cinematic gearbox animation" loading="eager" aria-label="Photorealistic gearbox and exploded assembly animation"></iframe>
-    </div>
-
+<div>
+<p class="kicker">CAD / Prototyping / Industrial technology</p>
+<h1>From shop-floor problem to working part.</h1>
+<p class="lead">I design practical parts, build functional prototypes, and make tools for people who work with equipment.</p>
+<div class="actions"><a class="button" href="#contact">Discuss a project →</a><a class="text-link" href="#projects">See how I build →</a></div>
 </div>
-
-<section id="about">
-
-    <h2>Professional Profile</h2>
-
-    <div class="profile-layout">
-
-        <div class="profile-photo">
-    <img src="Headshot%201.jpg" alt="Lukas Rudolph">
+<figure>
+<div class="fig-panel">
+<div><svg viewBox="18 368 342 342" role="img" aria-label="White vent adapter prototype with a perforated face"><image href="laser-ventilation-design-process.png.png" width="1536" height="1024"></image></svg><span class="frame-label">01 / First prototype</span></div>
+<div><svg viewBox="1171 368 342 342" role="img" aria-label="Black final vent adapter with an open honeycomb face"><image href="laser-ventilation-design-process.png.png" width="1536" height="1024"></image></svg><span class="frame-label">02 / Final print</span></div>
 </div>
-
-        <div>
-            <p>
-    I'm an experienced industrial technical professional
-    with a diverse background in industrial maintenance,
-    mechanical systems, automation, troubleshooting,
-    and specialized technical operations. I currently
-    work as a Non-Destructive Assay (NDA) Technician
-    supporting environmental cleanup operations
-    at the U.S. Department of Energy's Paducah site.
-</p>
-
-<p>
-    My professional interests extend beyond equipment
-    operation and maintenance into computer-aided design,
-    mechanical development, and industrial technology.
-    I use SolidWorks, AutoCAD, and Autodesk Inventor
-    to develop mechanical models, assemblies, and
-    technical drawings, combining practical industrial
-    knowledge with modern design tools.
-</p>
-
-<p>
-    Outside my professional responsibilities, I enjoy
-    designing and building functional automation systems.
-    One example is an automated poultry access system
-    that I developed using SolidWorks, 3D printing,
-    and Arduino microcontrollers. The project incorporated
-    a photoresistor for light-based door operation,
-    a linear actuator, relays, custom-designed components,
-    and a selector switch for automatic or manual control.
-    I designed, fabricated, programmed, wired, and
-    assembled the system, demonstrating the integration
-    of mechanical design, electronics, and embedded controls.
-</p>
-
-<p>
-    My approach to technical challenges emphasizes
-    practical problem-solving, continuous learning,
-    and developing solutions that are both functional
-    and reliable. I'm particularly interested in
-    opportunities that combine hands-on industrial
-    experience with CAD design, automation,
-    prototyping, and technical development.
-</p>
-        </div>
-
-    </div>
-
+<figcaption><span class="figure-label">Fig. 01 / Laser engraver vent adapter</span>First prototype and final PETG-CF print.</figcaption>
+</figure>
+</div>
+<div class="sections">
+<section id="projects" aria-labelledby="project-heading">
+<p class="kicker">01 / Selected work</p><h2 id="project-heading">Design decisions you can see.</h2>
+<h3 id="vent-project-title">Laser engraver vent adapter</h3>
+<dl><dt>Problem</dt><dd>Route an exhaust hose through a window.</dd><dt>Revision</dt><dd>Replace the first perforated face with a more open honeycomb pattern.</dd><dt>Limit</dt><dd>Airflow was not instrument-tested.</dd></dl>
+<a class="text-link" href="projects/laser-engraver-ventilation-adapter.html">Read the vent adapter case study →</a>
+<div class="row"><h3 id="lanyard-tool-title">Magnetic lanyard bit holder</h3><p>A two-piece printed holder with a threaded top and embedded magnet. The case study covers size, thread fit, and bit retention.</p><a class="text-link" href="projects/magnetic-lanyard-screwdriver-holder-case-study.html">Read the bit holder case study →</a><br><a class="text-link" href="projects/lanyard-screwdriver-holder.html">View the bit holder design illustration →</a></div>
+<a id="cad-prototyping" class="text-link" href="cad-3d-printing.html">More CAD and prototyping work →</a>
 </section>
-
-<section id="expertise">
-
-    <h2>Technical Expertise</h2>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>CAD & Mechanical Design</h3>
-            <p>
-                SolidWorks, AutoCAD,
-                Autodesk Inventor,
-                3D modeling, technical drawings,
-                and mechanical assemblies.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Industrial Technology</h3>
-            <p>
-                Industrial maintenance,
-                mechanical troubleshooting,
-                equipment systems,
-                and technical operations.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Automation & Controls</h3>
-            <p>
-                Industrial automation,
-                electronics, control systems,
-                and practical automation solutions.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Prototyping & Development</h3>
-            <p>
-                3D printing, mechanical fabrication,
-                technical documentation,
-                and industrial technology.
-            </p>
-        </div>
-
-    </div>
-
+<section id="tools" aria-labelledby="tools-heading">
+<span id="free-oee-tracker"></span><p class="kicker">02 / FORGE tools</p><h2 id="tools-heading">Built to be used.</h2>
+<h3>Forge10 Production Tracker</h3>
+<p>Enter your counts, cycle times, rejects, and downtime to see how availability, performance, and quality contribute to overall equipment effectiveness. Runs in your browser without an account.</p>
+<a class="text-link" href="free-oee-tracker.html">Open the free Forge10 tracker →</a>
 </section>
-
-<section id="cad-prototyping">
-    <h2>CAD Modeling, 3D Printing &amp; Rapid Prototyping</h2>
-    <p>Explore practical mechanical design, SolidWorks and AutoCAD modeling, functional 3D printing, and prototype development for real-world problems. See how I design and refine custom parts, adapters, and mechanical components.</p>
-    <a class="button" href="cad-3d-printing.html">EXPLORE CAD &amp; PROTOTYPING →</a>
+</div>
+<div class="sections">
+<section id="about" aria-labelledby="about-heading">
+<p class="kicker">03 / About</p><h2 id="about-heading">Shop experience. CAD at the bench.</h2>
+<p>I bring more than 20 years of hands-on industrial experience to mechanical design, troubleshooting, and prototyping. I use SolidWorks, AutoCAD, and Inventor.</p>
+<details><summary>Read my professional profile</summary><img src="Headshot%201.jpg" alt="Lukas Rudolph" width="112" loading="lazy" style="margin-top:.65rem;max-width:100%;height:auto"><p style="margin-top:.65rem">I'm an experienced industrial technical professional with a diverse background in industrial maintenance, mechanical systems, automation, troubleshooting, and specialized technical operations. I currently work as a Non-Destructive Assay (NDA) Technician supporting environmental cleanup operations at the U.S. Department of Energy's Paducah site.</p>
+<p style="margin-top:.65rem">My professional interests extend beyond equipment operation and maintenance into computer-aided design, mechanical development, and industrial technology. I use SolidWorks, AutoCAD, and Autodesk Inventor to develop mechanical models, assemblies, and technical drawings, combining practical industrial knowledge with modern design tools.</p>
+<p style="margin-top:.65rem">Outside my professional responsibilities, I enjoy designing and building functional automation systems. One example is an automated poultry access system that I developed using SolidWorks, 3D printing, and Arduino microcontrollers. The project incorporated a photoresistor for light-based door operation, a linear actuator, relays, custom-designed components, and a selector switch for automatic or manual control. I designed, fabricated, programmed, wired, and assembled the system, demonstrating the integration of mechanical design, electronics, and embedded controls.</p>
+<p style="margin-top:.65rem">My approach to technical challenges emphasizes practical problem-solving, continuous learning, and developing solutions that are both functional and reliable. I'm particularly interested in opportunities that combine hands-on industrial experience with CAD design, automation, prototyping, and technical development.</p></details>
+<p id="expertise" style="margin-top:.65rem">Technical focus: CAD and mechanical design, industrial troubleshooting, automation, and rapid prototyping.</p>
+<details><summary>More to explore</summary><a class="text-link" href="assets/realistic-gearbox-animation.html?v=2">View the gearbox animation →</a></details>
 </section>
-
-<section id="projects">
-
-    <h2>Mechanical Design & Technical Projects</h2>
-
-    <p>
-        Selected mechanical designs,
-        CAD assemblies, prototypes,
-        and technical projects.
-    </p>
-
-
-    <article class="card" style="margin-top:32px" aria-labelledby="vent-project-title">
-      <p class="eyebrow">Featured Project · SolidWorks + 3D Printing</p>
-      <h3 id="vent-project-title">Laser Engraver Ventilation Adapter</h3>
-      <p>I designed and 3D printed a custom adapter to route a laser engraver's exhaust hose through a window. Starting with a white prototype featuring small perforations, I refined the geometry in SolidWorks to create a more open honeycomb design while using less printing material. The final adapter was produced in black PETG-CF.</p>
-      <p><strong>Design evolution:</strong> White prototype → airflow-focused redesign → final PETG-CF print.</p>
-      <p><strong>Skills:</strong> SolidWorks CAD, iterative prototyping, FDM 3D printing, material selection, functional design.</p>
-      <p><a href="projects/laser-engraver-ventilation-adapter.html" style="color:var(--blue);font-weight:bold">Read the design case study: problem, constraints and revisions →</a></p>
-      <figure style="margin:24px 0 0">
-        <a href="laser-ventilation-design-process.png.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size ventilation adapter design infographic">
-          <img src="laser-ventilation-design-process.png.png" alt="Design progression from white ventilation adapter prototypes to a black PETG-CF honeycomb adapter" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px" />
-        </a>
-        <figcaption style="color:var(--muted);font-size:14px;margin-top:8px">Prototype development and final design. Select to enlarge. Airflow improvements are design-based, not instrument-tested.</figcaption>
-      </figure>
-    </article>
-    <article class="card" style="margin-top:32px" aria-labelledby="lanyard-tool-title">
-      <p class="eyebrow">Featured Project · Functional Design + 3D Printing</p>
-      <h3 id="lanyard-tool-title">Magnetic Lanyard Screwdriver Holder</h3>
-      <p>I designed and 3D printed a compact, two-piece holder for a small flat-blade screwdriver bit. A magnet embedded in the base retains the bit in its socket, while the threaded top provides a slotted attachment for a lanyard. The design keeps a frequently needed screwdriver close at hand for quick access.</p>
-      <p><strong>Design features:</strong> Small footprint, integrated magnetic bit retention, custom threaded two-piece construction, textured grip, and attachment loop.</p>
-      <p><a href="projects/magnetic-lanyard-screwdriver-holder-case-study.html" style="color:var(--blue);font-weight:bold">Read the design case study: size, thread fit and magnetic retention →</a></p>
-      <a href="projects/lanyard-screwdriver-holder.html" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:22px;text-decoration:none;color:var(--blue)">
-        <iframe src="projects/lanyard-screwdriver-holder.html" title="Magnetic lanyard screwdriver holder design infographic" loading="lazy" scrolling="no" tabindex="-1" style="pointer-events:none;display:block;width:100%;aspect-ratio:1600/1080;height:auto;min-height:300px;border:0;border-radius:8px;background:#07111c"></iframe>
-        <span style="display:inline-block;margin-top:12px">Open original full-size infographic ↗</span>
-      </a>
-    </article>
-    <div class="grid">
-
-        <div class="card">
-            <h3>Mechanical Design</h3>
-            <p>
-                3D CAD models, assemblies,
-                mechanical components,
-                and technical drawings.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>3D Printing</h3>
-            <p>
-                Functional components,
-                practical prototypes,
-                and mechanical solutions.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Automation Projects</h3>
-            <p>
-                Electronics, microcontrollers,
-                control systems,
-                and technical experiments.
-            </p>
-        </div>
-
-    </div>
-
+<section id="contact" aria-labelledby="contact-heading">
+<div class="contact"><p class="kicker">04 / Contact</p><h2 id="contact-heading">What are you trying to build or fix?</h2><p>Tell me what the part or tool needs to do, where it has to fit, and what you’ve already tried. A photo or rough sketch is a useful starting point.</p><div class="actions"><a class="button" href="https://www.linkedin.com/in/lukas-rudolph-377b45100/">Message me on LinkedIn →</a></div></div>
 </section>
-
-
-<section id="free-oee-tracker">
-    <h2>Free OEE Tracker for Manufacturing</h2>
-    <p>Measure your process with a free, browser-based <strong>Overall Equipment Effectiveness (OEE) tracker</strong>. Enter up to 10 components or part numbers, ideal cycle times, recorded cycle times, production totals, rejects, and downtime. Calculate your end-of-day Availability, Performance, Quality, and combined OEE score.</p>
-    <div class="card" style="margin-top:25px">
-        <h3>Forge10 — Free OEE Calculator &amp; Daily Production Tracker</h3>
-        <p>No spreadsheet required. No account needed. Save daily production records in your browser, compare cycle time to capability, and export your production history to CSV.</p>
-        <a class="button" href="free-oee-tracker.html">OPEN FREE OEE TRACKER →</a>
-    </div>
-</section>
-
-<section id="contact">
-
-    <h2>Professional Connections</h2>
-
-    <p>
-        Working on a CAD, prototyping, automation, or industrial
-        problem-solving idea? I welcome professional conversations
-        and technical collaboration. Include the problem, intended use,
-        and any important fit or size constraints when you message me.
-    </p>
-    <p style="color:var(--muted)">The fastest verified way to reach me is through LinkedIn. This portfolio is not an offer of licensed professional engineering services.</p>
-
-    <a href="https://www.linkedin.com/in/lukas-rudolph-377b45100/"
-   target="_blank"
-   rel="noopener noreferrer"
-   class="button">
-    Connect on LinkedIn →
-</a>
-
-</section>
-
+</div>
 </main>
-
-<footer>
-    &copy; 2026 Lukas Rudolph.
-    Mechanical Design & Industrial Technology Portfolio.
-    <br><a href="terms-of-use.html" style="color:var(--blue)">Forge10 Terms of Use</a> ·
-    <a href="privacy-notice.html" style="color:var(--blue)">Privacy Notice</a>
-</footer>
-
-
-
+<footer><p>Personal portfolio. Not an offer of licensed professional engineering services.</p><a href="terms-of-use.html">Forge10 terms</a><a href="privacy-notice.html">Privacy notice</a></footer>
+</div>
 <script src="assets/forge10-audio.js" defer></script>
 <script src="assets/site-assistant-config.js" defer></script>
 <script src="assets/site-assistant.js" defer></script>
