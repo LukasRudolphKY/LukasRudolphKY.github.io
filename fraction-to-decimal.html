@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://lukasrudolphky.github.io/fraction-to-decimal.html"><meta property="og:type" content="website"><meta property="og:url" content="https://lukasrudolphky.github.io/fraction-to-decimal.html"><title>Inch Fraction to Decimal &amp; MM | FORGE Drafting Reference</title>
+<meta name="description" content="Convert common shop fractions to decimal inches and millimeters. Use a visual inch ruler and print the 1/16-inch drafting reference.">
+<style>
+:root{color-scheme:light;--paper:#f4f0e6;--ink:#242823;--muted:#50574f;--rust:#963b1d;--line:#bbb4a6;--sheet:#ebe5d8}*{box-sizing:border-box}
+body{border-top:6px solid var(--rust);margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(100% - 2rem,65rem);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid var(--line)}header a,footer a{color:var(--rust);text-underline-offset:.18em}
+.brand{color:var(--ink);font-weight:800;text-decoration:none;letter-spacing:.035em}.tag{font:700 .72rem/1.45 ui-monospace,monospace;letter-spacing:.08em;color:var(--rust);text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:500;margin:.35em 0 .4em}h1{font-size:clamp(2.15rem,6vw,4.3rem);max-width:19ch}h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.intro{padding:clamp(1.35rem,4vw,3.1rem) 0 1.2rem}.intro p,.note{color:var(--muted);margin:.4rem 0;max-width:64ch}.intro .tag{color:var(--rust)}
+.panel{background:var(--sheet);border:1px solid var(--line);padding:clamp(.9rem,3vw,1.6rem)}
+form{display:flex;align-items:end;gap:.6rem;flex-wrap:wrap}form label{display:block;font-weight:650}form>div{flex:1 1 12rem}
+input,button{font:inherit;min-height:46px;border:1px solid var(--ink);border-radius:0}input{width:100%;background:#fffcf7;color:var(--ink);padding:.55rem .65rem}button{cursor:pointer;color:var(--paper);background:var(--ink);padding:.55rem .8rem;font-weight:700}button:hover{background:var(--rust)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.result{color:var(--ink);min-height:2.6rem;font-size:clamp(.96rem,2.6vw,1.18rem);font-weight:700;margin:.85rem 0 .25rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+figure{margin:.5rem 0 0}.ruler{width:100%;height:auto;display:block;color:var(--ink)}.marker{transition:transform .26s ease-out}.marker[visibility=hidden]{transition:none}
+@media(prefers-reduced-motion:reduce){.marker{transition:none}}
+figcaption{font-size:.8rem;color:var(--muted)}.reference{margin:1.8rem 0}.table-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--muted);padding:.5rem 0}th,td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:right}th:first-child,td:first-child{text-align:left}thead th{background:var(--sheet);vertical-align:bottom}tbody tr:nth-child(even){background:#f0eadf}footer{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.85rem}
+@media(max-width:350px){th,td{padding:.35rem .25rem;font-size:.9rem}}
+@media print{body{border:0;background:#fff;color:#000;font-size:10pt}header,.panel,button,footer{display:none!important}main{width:100%}.intro{padding:0}.intro h1{font-size:22pt;max-width:none}.reference{margin-top:10pt}th,td{padding:2pt 5pt}}
+
+.tool-nav{width:min(100% - 2rem,65rem);margin:auto}.tool-nav header{width:100%;padding:1.4rem 0}.tool-nav small{display:block;color:var(--muted);font-weight:400}.tool-nav nav{display:flex;flex-wrap:wrap;gap:.15rem .75rem}.tool-nav nav a{color:var(--ink);text-decoration:none;padding:.5rem .25rem;min-height:44px;display:inline-flex;align-items:center}.tool-nav nav a[aria-current]{text-decoration:underline;color:var(--rust)}@media print{.tool-nav{display:none}}
+</style><meta property="og:title" content="Inch Fraction to Decimal &amp; MM | FORGE Drafting Reference"><meta property="og:description" content="Convert common shop fractions to decimal inches and millimeters. Use a visual inch ruler and print the 1/16-inch drafting reference."></head>
+<body><div class="wrap tool-nav"><header><a class="brand" href="index.html">LUKAS RUDOLPH<small>Independent technical portfolio</small></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="tools.html" aria-current="page">Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header></div>
+<main><div class="intro"><p class="tag">FORGE / Drafting desk reference 01</p><h1>Inch Fractions, Decimals &amp; Millimeters</h1><p>Enter a fraction or decimal inch value from 0 to 1. Get the equivalent in millimeters and see where it lands on a one-inch ruler.</p></div>
+<section class="panel" aria-labelledby="lookup"><h2 id="lookup">Quick lookup</h2>
+<form id="convert"><div><label for="inch">Inches</label><input id="inch" name="inch" value="5/16" placeholder="5/16 or 0.3125" maxlength="36" autocomplete="off" spellcheck="false" aria-describedby="hint"></div><button type="submit">Convert</button></form>
+<p id="hint" class="note">Example: 5/16 or 0.3125. Use a period for decimals.</p>
+<p id="result" class="result" role="status">5/16 in = 0.3125 in = 7.9375 mm</p>
+<figure><svg id="ruler" class="ruler" viewBox="0 0 640 99" role="img" aria-label="One-inch ruler marked at five sixteenths"><path d="M24 50H616" stroke="currentColor" stroke-width="2"/>
+<path d="M24 50V76" stroke="currentColor" stroke-width="2"/><path d="M61 50V62" stroke="currentColor" stroke-width="1"/><path d="M98 50V70" stroke="currentColor" stroke-width="1"/><path d="M135 50V62" stroke="currentColor" stroke-width="1"/><path d="M172 50V76" stroke="currentColor" stroke-width="2"/><path d="M209 50V62" stroke="currentColor" stroke-width="1"/><path d="M246 50V70" stroke="currentColor" stroke-width="1"/><path d="M283 50V62" stroke="currentColor" stroke-width="1"/><path d="M320 50V76" stroke="currentColor" stroke-width="2"/><path d="M357 50V62" stroke="currentColor" stroke-width="1"/><path d="M394 50V70" stroke="currentColor" stroke-width="1"/><path d="M431 50V62" stroke="currentColor" stroke-width="1"/><path d="M468 50V76" stroke="currentColor" stroke-width="2"/><path d="M505 50V62" stroke="currentColor" stroke-width="1"/><path d="M542 50V70" stroke="currentColor" stroke-width="1"/><path d="M579 50V62" stroke="currentColor" stroke-width="1"/><path d="M616 50V76" stroke="currentColor" stroke-width="2"/>
+<g id="marker" class="marker" style="transform:translateX(209px)" fill="#963b1d"><path d="M-8 12H8L0 24Z"/><path d="M0 23V69" stroke="#963b1d" stroke-width="3"/></g>
+<g font-family="system-ui" font-size="18" fill="currentColor" text-anchor="middle"><text x="24" y="94">0</text><text x="172" y="94">¼</text><text x="320" y="94">½</text><text x="468" y="94">¾</text><text x="616" y="94">1</text></g></svg>
+<figcaption>Scale illustration only. Not a physical measuring device.</figcaption></figure>
+<noscript>JavaScript is off. The printable chart remains available.</noscript></section>
+<section class="reference" aria-labelledby="ref"><div class="table-head"><h2 id="ref">1/16-Inch Reference</h2><button id="print" type="button" hidden>Print chart</button></div>
+<table><caption>One inch equals exactly 25.4 mm. Chart values are exact; they do not specify manufacturing tolerances.</caption><thead><tr><th scope="col">Fraction (in)</th><th scope="col">Decimal (in)</th><th scope="col">Millimeters</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>0.0000</td><td>0</td></tr>
+<tr><th scope="row">1/16</th><td>0.0625</td><td>1.5875</td></tr>
+<tr><th scope="row">1/8</th><td>0.1250</td><td>3.175</td></tr>
+<tr><th scope="row">3/16</th><td>0.1875</td><td>4.7625</td></tr>
+<tr><th scope="row">1/4</th><td>0.2500</td><td>6.35</td></tr>
+<tr><th scope="row">5/16</th><td>0.3125</td><td>7.9375</td></tr>
+<tr><th scope="row">3/8</th><td>0.3750</td><td>9.525</td></tr>
+<tr><th scope="row">7/16</th><td>0.4375</td><td>11.1125</td></tr>
+<tr><th scope="row">1/2</th><td>0.5000</td><td>12.7</td></tr>
+<tr><th scope="row">9/16</th><td>0.5625</td><td>14.2875</td></tr>
+<tr><th scope="row">5/8</th><td>0.6250</td><td>15.875</td></tr>
+<tr><th scope="row">11/16</th><td>0.6875</td><td>17.4625</td></tr>
+<tr><th scope="row">3/4</th><td>0.7500</td><td>19.05</td></tr>
+<tr><th scope="row">13/16</th><td>0.8125</td><td>20.6375</td></tr>
+<tr><th scope="row">7/8</th><td>0.8750</td><td>22.225</td></tr>
+<tr><th scope="row">15/16</th><td>0.9375</td><td>23.8125</td></tr>
+<tr><th scope="row">1</th><td>1.0000</td><td>25.4</td></tr>
+</tbody></table></section></main><footer>FORGE drafting references by Lukas Rudolph · <a href="tools.html">Back to Tools</a></footer>
+<script>
+'use strict';
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function parseInches(input){
+ const s=input.trim();if(!s)return {error:'Enter an inch fraction or decimal.'};
+ let n,d,m=s.match(/^(\d{1,8})\s*\/\s*(\d{1,8})$/);
+ if(m){n=BigInt(m[1]);d=BigInt(m[2]);if(d===0n)return {error:'The denominator must be greater than zero.'}}
+ else if(/^(?:[01](?:\.\d{0,8})?|\.\d{1,8})$/.test(s)){const parts=s.split('.');d=10n**BigInt((parts[1]||'').length);n=BigInt((parts[0]||'0')+(parts[1]||''))}
+ else return {error:'Enter 0 to 1 inch, such as 5/16 or 0.3125.'};
+ if(n>d)return {error:'This ruler covers 0 to 1 inch.'};
+ const g=gcd(n,d);return {n:n/g,d:d/g};
+}
+function decimal(n,d,max=8){
+ let p=10n**BigInt(max), scaled=(2n*n*p+d)/(2n*d), raw=scaled.toString().padStart(max+1,'0');
+ return {text:raw.slice(0,-max)+(raw.slice(-max).replace(/0+$/,'')?'.'+raw.slice(-max).replace(/0+$/,''):''),approx:n*p%d!==0n};
+}
+function formatInches(value){
+ const {n,d}=value;const f=d===1n?String(n):n+'/'+d;const i=decimal(n,d),mm=decimal(n*254n,d*10n,9);
+ return {text:f+' in '+(i.approx?'≈':'=')+' '+i.text+' in; '+(mm.approx?'≈ ':'')+mm.text+' mm',f,x:24+592*Number(n)/Number(d)};
+}
+const input=document.getElementById('inch'),result=document.getElementById('result'),marker=document.getElementById('marker'),ruler=document.getElementById('ruler'),printButton=document.getElementById('print');
+document.getElementById('convert').addEventListener('submit',event=>{
+ event.preventDefault();const v=parseInches(input.value);input.setAttribute('aria-invalid',String(Boolean(v.error)));
+ if(v.error){result.textContent=v.error;marker.setAttribute('visibility','hidden');ruler.setAttribute('aria-label','One-inch ruler with no selection');return}
+ const out=formatInches(v);result.textContent=out.text;marker.style.transform='translateX('+out.x+'px)';marker.removeAttribute('visibility');ruler.setAttribute('aria-label','One-inch ruler marked at '+out.f+' inches');
+});
+printButton.hidden=false;printButton.addEventListener('click',()=>window.print());
+</script></body></html>
