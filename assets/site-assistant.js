@@ -13,7 +13,7 @@ const init = () => {
   // Do not publicly display unfinished or nonfunctional services.
   if (!aiEnabled && !formEnabled) return;
   const add = (tag, props, parent) => { const el=document.createElement(tag); for(const [k,v] of Object.entries(props||{})){if(k==="text")el.textContent=v;else el.setAttribute(k,v);} (parent||document.body).append(el);return el; };
-  const launcher=add("button",{id:"lr-help-trigger",class:"lr-help-trigger",type:"button",text:"💬 Ask a question", "aria-expanded":"false","aria-controls":"lr-help-panel"});
+  const launcher=add("button",{id:"lr-help-trigger",class:"lr-help-trigger",type:"button",text:"Have a project?", "aria-expanded":"false","aria-controls":"lr-help-panel"});
   const panel=add("section",{id:"lr-help-panel",class:"lr-help-panel",role:"dialog","aria-label":"Portfolio assistant and project inquiries","aria-modal":"false",hidden:""});
   panel.innerHTML=`<header class="lr-help-header"><div><strong>Project Questions &amp; Inquiries</strong><small>Information about Lukas Rudolph's projects</small></div><button type="button" class="lr-help-close" aria-label="Close assistant">×</button></header>
   <div class="lr-help-tabs" role="tablist" aria-label="Choose how to contact">
@@ -109,3 +109,4 @@ const init = () => {
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
