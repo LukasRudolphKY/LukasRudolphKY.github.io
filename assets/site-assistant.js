@@ -23,9 +23,9 @@ const init = () => {
   <div class="lr-help-body">
   <section id="lr-view-ai" role="tabpanel" aria-labelledby="lr-tab-ai">
     <p class="lr-help-intro">Ask about the public projects, CAD capabilities, or how to start a conversation. AI may be inaccurate; pricing and commitments require direct confirmation. Do not share sensitive information with AI.</p>
-    <a class="lr-help-direct" href="/contact.html">Go directly to the contact page →</a><div id="lr-ai-message" class="lr-help-connect" role="status"></div>
+    <a class="lr-help-direct" href="/contact">Go directly to the contact page →</a><div id="lr-ai-message" class="lr-help-connect" role="status"></div>
     <div id="lr-botpress-chat" aria-label="AI chatbot"></div>
-    <div class="lr-help-links"><a href="/cad-3d-printing.html">See CAD and 3D printing work →</a><a href="/projects/magnetic-lanyard-screwdriver-holder-case-study.html">Magnetic bit-holder design →</a><a href="/projects/laser-engraver-ventilation-adapter.html">Laser ventilation adapter →</a><a href="/free-oee-tracker.html">Free OEE calculator →</a></div>
+    <div class="lr-help-links"><a href="/cad-3d-printing">See CAD and 3D printing work →</a><a href="/projects/magnetic-lanyard-screwdriver-holder-case-study">Magnetic bit-holder design →</a><a href="/projects/laser-engraver-ventilation-adapter">Laser ventilation adapter →</a><a href="/free-oee-tracker">Free OEE calculator →</a></div>
   </section>
   <section id="lr-view-inquiry" role="tabpanel" aria-labelledby="lr-tab-inquiry" hidden>
     <p class="lr-help-intro">Have a part, prototype, or technical problem you'd like to discuss? Describe the intended use and constraints. This form sends your message for Lukas to review. Do not include confidential or regulated information.</p>
@@ -38,7 +38,7 @@ const init = () => {
       <select id="lr-topic" name="project_type" required><option value="">Select a topic</option><option>CAD modeling / drawing</option><option>3D printing / prototype</option><option>Existing part or design improvement</option><option>Manufacturing / process tool</option><option>Other technical question</option></select>
       <label for="lr-message">Your question or project description *</label><textarea id="lr-message" name="message" minlength="15" maxlength="5000" required placeholder="What are you trying to accomplish? Include approximate dimensions, intended use, materials, and constraints if known."></textarea>
       <div class="lr-help-trap" aria-hidden="true"><label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-      <label class="lr-help-consent"><input type="checkbox" name="contact_consent" value="yes" id="lr-consent" required><span>I understand these details will be sent to an external form provider and shared with Lukas Rudolph for replying to my inquiry. See the <a href="/privacy-notice.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+      <label class="lr-help-consent"><input type="checkbox" name="contact_consent" value="yes" id="lr-consent" required><span>I understand these details will be sent to an external form provider and shared with Lukas Rudolph for replying to my inquiry. See the <a href="/privacy-notice" target="_blank" rel="noopener">privacy notice</a>.</span></label>
       <button type="submit" id="lr-submit" class="lr-help-submit">Send message to Lukas</button>
       <p id="lr-form-status" class="lr-help-status" aria-live="polite"></p>
     </form>
